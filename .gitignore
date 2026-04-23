@@ -1,0 +1,7 @@
+.DS_Store
+scripts.zip
+chronicle-transcripts-clean/
+verification-output/
+__pycache__/
+transcribe.log
+hallucination-check.html

@@ -1,0 +1,74 @@
+# Deep-link map: transcription stem → Internet Archive item + chronicle-section
+# start page (0-indexed, for the IA viewer's #page/nN fragment).
+#
+# The build script reads this and emits
+#   https://archive.org/details/<identifier>/page/n<start>/mode/2up
+# as the hover/click target for the source tag on each event.
+#
+# Schema per entry:
+#   identifier: <IA item id>
+#   start: <0-indexed page number of the chronicle section's first page>
+#
+# start is optional; if omitted, the link goes to the item's landing page.
+
+# --- The Japan Year Book ---
+"1905":   { identifier: "japan-year-book-1905" }   # start auto-derived from pdf_pages[0]
+"1906":   { identifier: "japan-year-book-1906" }
+"1907":   { identifier: "japan-year-book-1907" }
+"1908-9": { identifier: "japan-year-book-1908-1909" }
+"1910":   { identifier: "japan-year-book-1910" }
+"1911":   { identifier: "japan-year-book-1911" }
+"1912":   { identifier: "japan-year-book-1912" }
+"1913":   { identifier: "japan-year-book-1913" }
+"1914":   { identifier: "japan-year-book-1914" }
+"1915":   { identifier: "japan-year-book-1915" }
+"1916":   { identifier: "japan-year-book-1916" }
+"1917":   { identifier: "japan-year-book-1917" }
+"1918":   { identifier: "japan-year-book-1918" }
+"1919-20": { identifier: "japan-year-book-1919-1920" }
+"1921-22": { identifier: "japan-year-book-1921-1922" }
+"1923":   { identifier: "japan-year-book-1923" }
+"1924-5": { identifier: "japan-year-book-1924-1925" }
+"1926":   { identifier: "japan-year-book-1926" }
+"1927":   { identifier: "japan-year-book-1927" }
+"1928":   { identifier: "japan-year-book-1928" }
+"1929":   { identifier: "japan-year-book-1929" }
+"1930":   { identifier: "japan-year-book-1930" }
+"1931":   { identifier: "japan-year-book-1931-partial" }
+
+# --- Contemporary Japan: Chronicle of Current Events ---
+# Start pages are 0-indexed IA-viewer pages (from scripts/transcribe_chronicles.py).
+"cj-1941.6":    { identifier: "contemporary-japan-1941.6",    start: 69 }
+"cj-1941.7":    { identifier: "contemporary-japan-1941.7",    start: 61 }
+"cj-1941.8":    { identifier: "contemporary-japan-august-1941", start: 69 }
+"cj-1941.9":    { identifier: "contemporary-japan-1941.9",    start: 69 }
+"cj-1941.10":   { identifier: "contemporary-japan-1941.10",   start: 66 }
+"cj-1941.11":   { identifier: "contemporary-japan-1941.11",   start: 68 }
+"cj-1941.12":   { identifier: "contemporary-japan-1941.12",   start: 76 }
+"cj-1942.1":    { identifier: "contemporary-japan-1942.1",    start: 80 }
+"cj-1942.2":    { identifier: "contemporary-japan-1942.2",    start: 70 }
+"cj-1942.3":    { identifier: "contemporary-japan-1942.3",    start: 82 }
+"cj-1942.4":    { identifier: "contemporary-japan-1942.4",    start: 86 }
+"cj-1942.6":    { identifier: "contemporary-japan-1942.6",    start: 69 }
+"cj-1942.7":    { identifier: "contemporary-japan-1942.7",    start: 74 }
+"cj-1942.8":    { identifier: "contemporary-japan-1942.8",    start: 73 }
+"cj-1942.9":    { identifier: "contempoary-japan-1942.9",     start: 64 }
+"cj-1942.10":   { identifier: "contemporar-japan-1942.10",    start: 66 }
+"cj-1942.11":   { identifier: "contemporary-japan-a-review-of-far-eastern-affairs-1942-november", start: 74 }
+"cj-1942.12":   { identifier: "contemporary-japan-1942.12",   start: 54 }
+"cj-1943.1":    { identifier: "contemporary-japan-1943.1",    start: 75 }
+"cj-1943.2":    { identifier: "contemporary-japan-1943.2",    start: 66 }
+"cj-1943.3":    { identifier: "contemporary-japan-1943.3",    start: 76 }
+"cj-1943.4":    { identifier: "contemporary-japan-1943.4",    start: 74 }
+"cj-1943.5":    { identifier: "contemporary-japan-1943.5",    start: 62 }
+"cj-1943.6":    { identifier: "contemporary-japan-1943.6",    start: 71 }
+"cj-1943.7":    { identifier: "contemporary-japan-1943.7",    start: 69 }
+"cj-1943.8":    { identifier: "contemporary-japan-1943.8",    start: 73 }
+"cj-1943.9":    { identifier: "contemporary-japan-1943.9",    start: 61 }
+"cj-1943.10":   { identifier: "contemporary-japan-1943.10",   start: 61 }
+"cj-1943.11":   { identifier: "contemporary-japan-1943.11",   start: 90 }
+"cj-1943.12":   { identifier: "contemporary-japan-1943.12",   start: 68 }
+"cj-1944.2":    { identifier: "contemporary-japan-1944.2",    start: 79 }
+"cj-1944.7-9":  { identifier: "contemporary-japan-1944.7-9",  start: 103 }
+"cj-1944.10-12": { identifier: "contemporary-japan-1944.10-12", start: 107 }
+"cj-1945.1-3":  { identifier: "contemporary-japan-1945.1-3",  start: 77 }
