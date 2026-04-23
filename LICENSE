@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Note on transcribed texts:
+
+No copyright is claimed over the texts transcribed in this repository
+(including, but not limited to, the contents of `transcriptions/`,
+`transcription.md`, `timeline.*`, `events.json`, `events-full.json`, and any
+corresponding files served by the generated site). These are transcriptions of
+source publications — The Japan Year Book, Contemporary Japan, The Japan
+Magazine, and the Nippon Times Weekly — which are believed to be out of
+copyright in the United States. The MIT License above applies to the
+software, build scripts, and site code in this repository.
