@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chronicles of the Japanese Empire</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f6efe4;
+  --text: #2a1818;
+  --accent: #8b1a1a;
+  --accent-light: #b44040;
+  --card-bg: #fbf6ea;
+  --highlight: #f3ddc2;
+  --border: #c8a68a;
+  --controls-bg: #ecdcc5;
+  --teal: #7a2323;
+  --gold: #a66b2c;
+  --src-jyb: #c23030;
+  --src-jyb-bg: rgba(194,48,48,0.12);
+  --src-jc: #2860a8;
+  --src-jc-bg: rgba(40,96,168,0.12);
+  --src-jm: #48b8e0;
+  --src-jm-bg: rgba(72,184,224,0.12);
+  --src-ntw: #5cae7c;
+  --src-ntw-bg: rgba(92,174,124,0.12);
+  --src-other: #6a6a6a;
+  --src-other-bg: rgba(106,106,106,0.12);
+  --font-base: 16px;
+  --font-display: 'Faculty Glyphic', serif;
+  --font-body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #1a0608;
+  --text: #f0d8d0;
+  --accent: #e85c5c;
+  --accent-light: #f08870;
+  --card-bg: #2a0a0c;
+  --highlight: #4a1014;
+  --border: #5a1a1e;
+  --controls-bg: #240608;
+  --teal: #e8c474;
+  --gold: #f0d890;
+  --src-jyb: #f06060;
+  --src-jyb-bg: rgba(240,96,96,0.15);
+  --src-jc: #60a0f0;
+  --src-jc-bg: rgba(96,160,240,0.15);
+  --src-jm: #50c8e8;
+  --src-jm-bg: rgba(80,200,232,0.15);
+  --src-ntw: #6dc28c;
+  --src-ntw-bg: rgba(109,194,140,0.15);
+  --src-other: #a0a0a0;
+  --src-other-bg: rgba(160,160,160,0.12);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--font-base);
+  line-height: 1.6;
+}
+.container { max-width: 54rem; margin: 0 auto; padding: 0 1.2rem; }
+.site-header {
+  text-align: center;
+  padding: 2.2rem 1rem 0.8rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.site-header h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin: 0 0 0.2rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.intro { font-size: 1rem; color: var(--text); line-height: 1.6; margin: 0.6rem 0 0.4rem; }
+.intro-caveat { font-size: 0.9rem; color: var(--accent-light); line-height: 1.55; margin: 0.4rem 0 0.75rem; }
+.intro-caveat a { color: var(--accent-light); text-decoration: underline; }
+.intro-caveat a:hover { color: var(--accent); }
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--controls-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+}
+.controls-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.controls-right { display: flex; gap: 0.3rem; align-items: center; }
+.entry-count {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--accent);
+  padding: 0.2rem 0.5rem;
+  margin-right: 0.2rem;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+.entry-count.filtered { color: var(--gold); opacity: 1; }
+@media (max-width: 600px) { .entry-count { font-size: 0.75rem; padding: 0.15rem 0.35rem; } }
+.controls select, .controls input {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--text);
+}
+.controls input[type="search"] { width: 14rem; }
+.btn {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { background: var(--highlight); }
+.stats-line {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--accent-light);
+  margin: 0.6rem 0;
+}
+.download-link {
+  display: inline-block;
+  margin: 0 0.15rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--accent-light);
+  border-radius: 3px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+.download-link:hover { background: var(--accent); color: var(--bg); }
+.tl-entry {
+  padding: 0.3rem 0;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(128,128,128,0.08);
+}
+.tl-date {
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tl-date:hover { text-decoration: underline; }
+.tl-entry { scroll-margin-top: var(--header-offset, 5rem); }
+.tl-entry:target { background: var(--highlight); }
+.tl-multi .tl-date { display: inline; margin-right: 0.3em; }
+.tl-sublist { margin: 0 0 0 0.5rem; padding: 0; list-style: none; }
+.tl-sub-item {
+  padding: 0.15rem 0;
+  line-height: 1.5;
+  padding-left: 1.1rem;
+  position: relative;
+}
+.tl-sub-item::before {
+  content: '\2013';
+  position: absolute;
+  left: 0;
+  color: var(--accent-light);
+}
+/* Source tag pill — colored dot + tooltip */
+.src-tag {
+  display: inline-block;
+  /* Whole-pixel dimensions (plus whole-pixel box-shadow gap/ring) so the
+     ring stays crisp at any browser zoom level; em-based dimensions
+     would produce fractional device-pixel sizes at 110%/125% zoom. */
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 0.35em;
+  vertical-align: middle;
+  position: relative;
+  cursor: default;
+  flex-shrink: 0;
+}
+.src-tag[data-src="Japan Year Book"] { background: var(--src-jyb); }
+.src-tag[data-src="Contemporary Japan"] { background: var(--src-jc); }
+.src-tag[data-src="Japan Magazine"] { background: var(--src-jm); }
+.src-tag[data-src="Nippon Times Weekly"] { background: var(--src-ntw); }
+a.src-tag {
+  text-decoration: none;
+  /* Let the outline grow outward without shrinking the colored fill. */
+  box-sizing: content-box;
+}
+/* Linked tags get a ring in a slightly lighter shade of the dot color,
+   to distinguish them from unlinked tags. Two layered `box-shadow`s
+   produce the colored fill + transparent gap + colored ring; using a
+   bg-colored shadow for the gap keeps the ring concentric at any font
+   size (unlike `outline`, which was off-center on some browsers). */
+a.src-tag[data-src="Japan Year Book"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #d85050; }
+a.src-tag[data-src="Contemporary Japan"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #4a80c4; }
+a.src-tag[data-src="Japan Magazine"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #6fccea; }
+a.src-tag[data-src="Nippon Times Weekly"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #7dc498; }
+a.src-tag:not([data-src="Japan Year Book"]):not([data-src="Contemporary Japan"]):not([data-src="Japan Magazine"]):not([data-src="Nippon Times Weekly"]) { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #8e8e8e; }
+[data-theme="dark"] a.src-tag[data-src="Japan Year Book"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #f58888; }
+[data-theme="dark"] a.src-tag[data-src="Contemporary Japan"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #85baf4; }
+[data-theme="dark"] a.src-tag[data-src="Japan Magazine"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #75d6ee; }
+[data-theme="dark"] a.src-tag[data-src="Nippon Times Weekly"] { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #8dd4a8; }
+[data-theme="dark"] a.src-tag:not([data-src="Japan Year Book"]):not([data-src="Contemporary Japan"]):not([data-src="Japan Magazine"]):not([data-src="Nippon Times Weekly"]) { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #b8b8b8; }
+/* Give linked tags a bit more right margin so the ring has breathing room. */
+a.src-tag { margin-right: 0.6em; margin-left: 3px; }
+.src-tag:not([data-src="Japan Year Book"]):not([data-src="Contemporary Japan"]):not([data-src="Japan Magazine"]):not([data-src="Nippon Times Weekly"]) { background: var(--src-other); }
+.loader-status {
+  margin: 1rem 0;
+  padding: 0.5rem 0.75rem;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.src-tag .src-tip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.src-tag:hover .src-tip { visibility: visible; opacity: 1; }
+/* Year divider */
+.year-divider {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--accent);
+  padding: 1rem 0 0.3rem;
+  border-bottom: 2px solid var(--border);
+  margin: 0.8rem 0 0.2rem;
+  letter-spacing: 0.02em;
+  scroll-margin-top: var(--header-offset, 5rem);
+}
+.year-divider:first-child { margin-top: 0; }
+.search-highlight {
+  background: #e8c84a;
+  color: #1a1a1a;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+[data-theme="dark"] .search-highlight { background: #e8c474; color: #1a0608; }
+.filtered-hidden { display: none !important; }
+.filter-status {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--gold);
+  margin: 0.3rem 0;
+  display: none;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: nowrap;
+  padding: 0 0 0.2rem;
+}
+.range-row .range-track { flex: 1 1 auto; width: auto; min-width: 0; }
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0.2rem 0 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--accent-light);
+}
+.source-row .source-row-label { color: var(--accent-light); }
+.source-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s, color 0.12s, border-color 0.12s, opacity 0.12s;
+}
+.source-toggle[data-src="Japan Year Book"] {
+  border: 1px solid var(--src-jyb);
+  color: var(--src-jyb);
+  background: var(--src-jyb-bg);
+}
+.source-toggle[data-src="Contemporary Japan"] {
+  border: 1px solid var(--src-jc);
+  color: var(--src-jc);
+  background: var(--src-jc-bg);
+}
+.source-toggle[data-src="Japan Magazine"] {
+  border: 1px solid var(--src-jm);
+  color: var(--src-jm);
+  background: var(--src-jm-bg);
+}
+.source-toggle[data-src="Nippon Times Weekly"] {
+  border: 1px solid var(--src-ntw);
+  color: var(--src-ntw);
+  background: var(--src-ntw-bg);
+}
+.source-toggle:not([data-src="Japan Year Book"]):not([data-src="Contemporary Japan"]):not([data-src="Japan Magazine"]):not([data-src="Nippon Times Weekly"]) {
+  border: 1px solid var(--src-other);
+  color: var(--src-other);
+  background: var(--src-other-bg);
+}
+.source-toggle:has(input:not(:checked)) {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.source-toggle:hover { opacity: 0.85; }
+/* Custom-styled checkbox so the fill color is guaranteed to match the
+   toggle's source color on every browser (Safari/Chrome otherwise darken
+   light accent colors for contrast with the white checkmark). */
+.source-toggle input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  color: inherit; /* picks up the per-source text color */
+}
+.source-toggle input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.08s ease-in-out;
+  background: currentColor;
+  border-radius: 1px;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+.source-toggle input[type="checkbox"]:checked::before { transform: scale(1); }
+.source-dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+}
+.source-toggle[data-src="Japan Year Book"] .source-dot { background: var(--src-jyb); }
+.source-toggle[data-src="Contemporary Japan"] .source-dot { background: var(--src-jc); }
+.source-toggle[data-src="Japan Magazine"] .source-dot { background: var(--src-jm); }
+.source-toggle[data-src="Nippon Times Weekly"] .source-dot { background: var(--src-ntw); }
+.source-toggle:not([data-src="Japan Year Book"]):not([data-src="Contemporary Japan"]):not([data-src="Japan Magazine"]):not([data-src="Nippon Times Weekly"]) .source-dot { background: var(--src-other); }
+.range-label { font-family: var(--font-ui); font-size: 0.82rem; color: var(--accent-light); }
+.range-val { font-weight: 600; color: var(--teal); min-width: 2.4em; text-align: center; }
+.range-track { position: relative; width: 16rem; height: 1.6rem; }
+.range-track input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  pointer-events: none;
+  margin: 0;
+}
+.range-track input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px; width: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--card-bg);
+  cursor: pointer;
+  pointer-events: all;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.range-track input[type="range"]::-moz-range-thumb {
+  height: 18px; width: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--card-bg);
+  cursor: pointer;
+  pointer-events: all;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.range-bar {
+  position: absolute;
+  height: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--teal);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.range-bg {
+  position: absolute;
+  height: 4px;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--border);
+  border-radius: 2px;
+  pointer-events: none;
+}
+/* Year distribution graph */
+.year-dist {
+  width: 100%;
+  margin: 1rem 0 -0.4rem;
+  position: relative;
+  user-select: none;
+}
+.year-dist svg { display: block; width: 100%; height: 240px; overflow: visible; }
+.year-dist .yd-col { cursor: pointer; }
+.year-dist .yd-col:hover .yd-seg { opacity: 0.85; }
+.year-dist .yd-col.yd-dim .yd-seg { opacity: 0.2; }
+.year-dist .yd-seg { transition: opacity 0.12s; }
+.year-dist .yd-seg.yd-hide { opacity: 0; }
+.year-dist .yd-axis-tick {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  fill: var(--accent-light);
+  opacity: 0.85;
+}
+.year-dist .yd-y-tick {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  fill: var(--accent-light);
+  opacity: 0.7;
+}
+.year-dist .yd-axis-line {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.year-dist .yd-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.5;
+}
+.yd-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  z-index: 200;
+}
+.yd-tooltip.visible { opacity: 1; }
+.yd-tooltip .yd-tt-year { font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.15rem; }
+.yd-tooltip .yd-tt-total { color: var(--accent-light); font-size: 0.72rem; }
+.yd-tooltip .yd-tt-row { display: flex; align-items: center; gap: 0.35rem; }
+.yd-tooltip .yd-tt-dot { width: 0.55em; height: 0.55em; border-radius: 50%; display: inline-block; }
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--accent);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: none;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.back-to-top.visible { display: block; }
+.back-to-top:hover { background: var(--highlight); }
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  font-size: 0.85rem;
+  color: var(--accent-light);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.site-footer a { color: var(--accent-light); text-decoration: underline; }
+.site-footer a:hover { color: var(--accent); }
+.site-footer .fiw-home { font-size: 0.95rem; margin: 0 0 0.9rem; }
+.site-footer .fiw-resources {
+  margin: 0.3rem auto 0;
+  max-width: 780px;
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+.site-footer .fiw-resources .fiw-label {
+  display: block;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.site-footer .fiw-resources .fiw-label + ul + .fiw-label { margin-top: 0.9rem; }
+.site-footer .fiw-resources ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+}
+.site-footer .fiw-resources li { margin: 0; }
+.site-footer .fiw-spacer { height: 1.6rem; }
+.site-footer .fiw-banner {
+  margin-top: 1.5rem;
+  opacity: 0.85;
+}
+.site-footer .fiw-banner img {
+  max-width: min(520px, 80%);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.site-footer .fiw-banner:hover { opacity: 1; }
+[data-theme="dark"] .site-footer .fiw-banner img {
+  /* invert so the dark-on-transparent logo reads on the dark bg */
+  filter: invert(0.92) hue-rotate(180deg);
+}
+@media (max-width: 768px) {
+  .site-header h1 { font-size: 2.2rem; }
+  .controls-inner { flex-direction: column; align-items: stretch; }
+  .controls-right { justify-content: flex-end; }
+  .controls select { max-width: 100%; }
+  .controls input[type="search"] { width: auto; flex: 1; }
+  .range-row .range-track { min-width: 0; }
+  .stats-line { font-size: 0.82rem; }
+}
+@media (max-width: 480px) {
+  .site-header h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Chronicles of the Japanese Empire</h1>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <select id="yearJump" onchange="jumpToYear(this.value)">
+      <option value="">Jump to year&hellip;</option>
+      <option value="year-1904">1904</option>
+      <option value="year-1905">1905</option>
+      <option value="year-1906">1906</option>
+      <option value="year-1907">1907</option>
+      <option value="year-1908">1908</option>
+      <option value="year-1909">1909</option>
+      <option value="year-1910">1910</option>
+      <option value="year-1911">1911</option>
+      <option value="year-1912">1912</option>
+      <option value="year-1913">1913</option>
+      <option value="year-1914">1914</option>
+      <option value="year-1915">1915</option>
+      <option value="year-1916">1916</option>
+      <option value="year-1917">1917</option>
+      <option value="year-1918">1918</option>
+      <option value="year-1919">1919</option>
+      <option value="year-1920">1920</option>
+      <option value="year-1921">1921</option>
+      <option value="year-1922">1922</option>
+      <option value="year-1923">1923</option>
+      <option value="year-1924">1924</option>
+      <option value="year-1925">1925</option>
+      <option value="year-1926">1926</option>
+      <option value="year-1927">1927</option>
+      <option value="year-1928">1928</option>
+      <option value="year-1929">1929</option>
+      <option value="year-1930">1930</option>
+      <option value="year-1932">1932</option>
+      <option value="year-1933">1933</option>
+      <option value="year-1934">1934</option>
+      <option value="year-1935">1935</option>
+      <option value="year-1936">1936</option>
+      <option value="year-1937">1937</option>
+      <option value="year-1938">1938</option>
+      <option value="year-1939">1939</option>
+      <option value="year-1940">1940</option>
+      <option value="year-1941">1941</option>
+      <option value="year-1942">1942</option>
+      <option value="year-1943">1943</option>
+      <option value="year-1944">1944</option>
+      <option value="year-1945">1945</option>
+    </select>
+    <input type="search" id="searchBox" placeholder="Search entries…" oninput="_doFilter()">
+    <div class="controls-right">
+      <span class="entry-count" id="entryCount" data-total="20266" title="Total entries (or matches / total when filtered)">20,266 entries</span>
+      <button class="btn" onclick="resetSearch()" title="Clear search">&times;</button>
+      <button class="btn" onclick="adjustFont(-1)" title="Decrease font size">A&minus;</button>
+      <button class="btn" onclick="adjustFont(1)" title="Increase font size">A+</button>
+      <button class="btn" onclick="toggleTheme()" title="Toggle theme">&#9681;</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="year-dist" id="yearDist">
+<svg class="yd-svg" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" data-top="2500" data-chart-h="200" data-baseline-y="210" data-scale-exp="0.25" data-low-compress="0.5" data-pad-l="40" data-chart-w="1150" aria-label="Events per year by source (scaled)"><g id="yd-ticks"><line class="yd-grid-line" x1="40" y1="165.28" x2="1190" y2="165.28"/><text class="yd-y-tick" x="34" y="168.28" text-anchor="end">100</text><line class="yd-grid-line" x1="40" y1="103.05" x2="1190" y2="103.05"/><text class="yd-y-tick" x="34" y="106.05" text-anchor="end">500</text><line class="yd-grid-line" x1="40" y1="67.51" x2="1190" y2="67.51"/><text class="yd-y-tick" x="34" y="70.51" text-anchor="end">1,000</text><line class="yd-grid-line" x1="40" y1="25.24" x2="1190" y2="25.24"/><text class="yd-y-tick" x="34" y="28.24" text-anchor="end">2,000</text></g><line class="yd-axis-line" x1="40" y1="210" x2="1190" y2="210"/><text class="yd-y-tick" x="34" y="213" text-anchor="end">0</text><g class="yd-col" data-year="1904" data-total="137" data-x="42.05" data-bar-w="23.27"><rect class="yd-hit" x="42.05" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="137" x="42.05" y="154.99" width="23.27" height="55.01" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="42.05" y="154.99" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="42.05" y="154.99" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="42.05" y="154.99" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1905" data-total="234" data-x="69.43" data-bar-w="23.27"><rect class="yd-hit" x="69.43" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="234" x="69.43" y="135.53" width="23.27" height="74.47" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="69.43" y="135.53" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="69.43" y="135.53" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="69.43" y="135.53" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1906" data-total="81" data-x="96.82" data-bar-w="23.27"><rect class="yd-hit" x="96.82" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="81" x="96.82" y="167.57" width="23.27" height="42.43" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="96.82" y="167.57" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="96.82" y="167.57" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="96.82" y="167.57" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1907" data-total="70" data-x="124.20" data-bar-w="23.27"><rect class="yd-hit" x="124.20" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="70" x="124.20" y="169.09" width="23.27" height="40.91" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="124.20" y="169.09" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="124.20" y="169.09" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="124.20" y="169.09" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1908" data-total="148" data-x="151.58" data-bar-w="23.27"><rect class="yd-hit" x="151.58" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="148" x="151.58" y="152.34" width="23.27" height="57.66" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="151.58" y="152.34" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="151.58" y="152.34" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="151.58" y="152.34" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1909" data-total="175" data-x="178.96" data-bar-w="23.27"><rect class="yd-hit" x="178.96" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="175" x="178.96" y="146.41" width="23.27" height="63.59" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="178.96" y="146.41" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="178.96" y="146.41" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="178.96" y="146.41" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1910" data-total="149" data-x="206.34" data-bar-w="23.27"><rect class="yd-hit" x="206.34" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="149" x="206.34" y="152.11" width="23.27" height="57.89" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="206.34" y="152.11" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="206.34" y="152.11" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="206.34" y="152.11" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1911" data-total="152" data-x="233.72" data-bar-w="23.27"><rect class="yd-hit" x="233.72" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="152" x="233.72" y="151.42" width="23.27" height="58.58" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="233.72" y="151.42" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="233.72" y="151.42" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="233.72" y="151.42" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1912" data-total="80" data-x="261.10" data-bar-w="23.27"><rect class="yd-hit" x="261.10" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="80" x="261.10" y="167.71" width="23.27" height="42.29" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="261.10" y="167.71" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="261.10" y="167.71" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="261.10" y="167.71" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1913" data-total="122" data-x="288.48" data-bar-w="23.27"><rect class="yd-hit" x="288.48" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="122" x="288.48" y="158.88" width="23.27" height="51.12" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="288.48" y="158.88" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="288.48" y="158.88" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="288.48" y="158.88" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1914" data-total="128" data-x="315.86" data-bar-w="23.27"><rect class="yd-hit" x="315.86" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="128" x="315.86" y="157.28" width="23.27" height="52.72" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="315.86" y="157.28" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="315.86" y="157.28" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="315.86" y="157.28" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1915" data-total="76" data-x="343.24" data-bar-w="23.27"><rect class="yd-hit" x="343.24" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="76" x="343.24" y="168.24" width="23.27" height="41.76" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="343.24" y="168.24" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="343.24" y="168.24" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="343.24" y="168.24" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1916" data-total="58" data-x="370.62" data-bar-w="23.27"><rect class="yd-hit" x="370.62" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="58" x="370.62" y="170.97" width="23.27" height="39.03" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="370.62" y="170.97" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="370.62" y="170.97" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="370.62" y="170.97" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1917" data-total="289" data-x="398.01" data-bar-w="23.27"><rect class="yd-hit" x="398.01" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="58" x="398.01" y="193.36" width="23.27" height="16.64" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="398.01" y="193.36" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="231" x="398.01" y="127.11" width="23.27" height="66.26" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="398.01" y="127.11" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1918" data-total="252" data-x="425.39" data-bar-w="23.27"><rect class="yd-hit" x="425.39" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="48" x="425.39" y="195.26" width="23.27" height="14.74" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="425.39" y="195.26" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="204" x="425.39" y="132.62" width="23.27" height="62.64" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="425.39" y="132.62" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1919" data-total="226" data-x="452.77" data-bar-w="23.27"><rect class="yd-hit" x="452.77" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="26" x="452.77" y="201.59" width="23.27" height="8.41" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="452.77" y="201.59" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="200" x="452.77" y="136.87" width="23.27" height="64.71" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="452.77" y="136.87" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1920" data-total="335" data-x="480.15" data-bar-w="23.27"><rect class="yd-hit" x="480.15" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="21" x="480.15" y="204.42" width="23.27" height="5.58" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="480.15" y="204.42" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="314" x="480.15" y="120.95" width="23.27" height="83.47" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="480.15" y="120.95" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1921" data-total="85" data-x="507.53" data-bar-w="23.27"><rect class="yd-hit" x="507.53" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="70" x="507.53" y="174.64" width="23.27" height="35.36" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="507.53" y="174.64" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="15" x="507.53" y="167.06" width="23.27" height="7.58" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="507.53" y="167.06" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1922" data-total="75" data-x="534.91" data-bar-w="23.27"><rect class="yd-hit" x="534.91" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="75" x="534.91" y="168.38" width="23.27" height="41.62" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="534.91" y="168.38" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="534.91" y="168.38" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="534.91" y="168.38" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1923" data-total="214" data-x="562.29" data-bar-w="23.27"><rect class="yd-hit" x="562.29" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="65" x="562.29" y="188.42" width="23.27" height="21.58" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="562.29" y="188.42" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="149" x="562.29" y="138.96" width="23.27" height="49.46" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="562.29" y="138.96" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1924" data-total="342" data-x="589.67" data-bar-w="23.27"><rect class="yd-hit" x="589.67" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="73" x="589.67" y="190.80" width="23.27" height="19.20" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="589.67" y="190.80" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="269" x="589.67" y="120.07" width="23.27" height="70.74" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="589.67" y="120.07" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1925" data-total="454" data-x="617.05" data-bar-w="23.27"><rect class="yd-hit" x="617.05" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="53" x="617.05" y="198.04" width="23.27" height="11.96" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="617.05" y="198.04" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="401" x="617.05" y="107.53" width="23.27" height="90.51" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="617.05" y="107.53" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1926" data-total="66" data-x="644.43" data-bar-w="23.27"><rect class="yd-hit" x="644.43" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="56" x="644.43" y="175.80" width="23.27" height="34.20" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="644.43" y="175.80" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="10" x="644.43" y="169.69" width="23.27" height="6.11" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="644.43" y="169.69" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1927" data-total="388" data-x="671.82" data-bar-w="23.27"><rect class="yd-hit" x="671.82" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="66" x="671.82" y="193.77" width="23.27" height="16.23" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="671.82" y="193.77" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="322" x="671.82" y="114.59" width="23.27" height="79.18" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="671.82" y="114.59" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1928" data-total="455" data-x="699.20" data-bar-w="23.27"><rect class="yd-hit" x="699.20" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="80" x="699.20" y="191.97" width="23.27" height="18.03" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="699.20" y="191.97" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="375" x="699.20" y="107.43" width="23.27" height="84.54" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="699.20" y="107.43" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1929" data-total="180" data-x="726.58" data-bar-w="23.27"><rect class="yd-hit" x="726.58" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="73" x="726.58" y="183.80" width="23.27" height="26.20" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="726.58" y="183.80" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="107" x="726.58" y="145.39" width="23.27" height="38.40" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="726.58" y="145.39" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1930" data-total="71" data-x="753.96" data-bar-w="23.27"><rect class="yd-hit" x="753.96" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="71" x="753.96" y="168.95" width="23.27" height="41.05" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="753.96" y="168.95" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="753.96" y="168.95" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="753.96" y="168.95" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1931" data-total="0" data-x="781.34" data-bar-w="23.27"><rect class="yd-hit" x="781.34" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="781.34" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="0" x="781.34" y="210.00" width="23.27" height="0.00" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="781.34" y="210.00" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="781.34" y="210.00" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1932" data-total="292" data-x="808.72" data-bar-w="23.27"><rect class="yd-hit" x="808.72" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="808.72" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="292" x="808.72" y="126.69" width="23.27" height="83.31" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="808.72" y="126.69" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="808.72" y="126.69" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1933" data-total="1060" data-x="836.10" data-bar-w="23.27"><rect class="yd-hit" x="836.10" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="836.10" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="1060" x="836.10" y="64.23" width="23.27" height="145.77" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="836.10" y="64.23" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="836.10" y="64.23" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1934" data-total="1299" data-x="863.48" data-bar-w="23.27"><rect class="yd-hit" x="863.48" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="863.48" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="1299" x="863.48" y="52.41" width="23.27" height="157.59" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="863.48" y="52.41" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="863.48" y="52.41" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1935" data-total="1666" data-x="890.86" data-bar-w="23.27"><rect class="yd-hit" x="890.86" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="890.86" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="1666" x="890.86" y="37.10" width="23.27" height="172.90" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="890.86" y="37.10" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="890.86" y="37.10" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1936" data-total="1850" data-x="918.24" data-bar-w="23.27"><rect class="yd-hit" x="918.24" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="918.24" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="1850" x="918.24" y="30.37" width="23.27" height="179.63" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="918.24" y="30.37" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="918.24" y="30.37" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1937" data-total="1844" data-x="945.62" data-bar-w="23.27"><rect class="yd-hit" x="945.62" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="945.62" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="1844" x="945.62" y="30.58" width="23.27" height="179.42" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="945.62" y="30.58" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="945.62" y="30.58" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1938" data-total="2170" data-x="973.01" data-bar-w="23.27"><rect class="yd-hit" x="973.01" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="973.01" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="2170" x="973.01" y="19.77" width="23.27" height="190.23" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="973.01" y="19.77" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="973.01" y="19.77" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1939" data-total="1170" data-x="1000.39" data-bar-w="23.27"><rect class="yd-hit" x="1000.39" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1000.39" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="1170" x="1000.39" y="58.57" width="23.27" height="151.43" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1000.39" y="58.57" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="1000.39" y="58.57" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1940" data-total="706" data-x="1027.77" data-bar-w="23.27"><rect class="yd-hit" x="1027.77" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1027.77" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="706" x="1027.77" y="86.13" width="23.27" height="123.87" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1027.77" y="86.13" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="1027.77" y="86.13" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1941" data-total="890" data-x="1055.15" data-bar-w="23.27"><rect class="yd-hit" x="1055.15" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1055.15" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="890" x="1055.15" y="73.92" width="23.27" height="136.08" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1055.15" y="73.92" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="1055.15" y="73.92" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1942" data-total="596" data-x="1082.53" data-bar-w="23.27"><rect class="yd-hit" x="1082.53" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1082.53" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="573" x="1082.53" y="99.07" width="23.27" height="110.93" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1082.53" y="99.07" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="23" x="1082.53" y="94.62" width="23.27" height="4.45" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1943" data-total="1289" data-x="1109.91" data-bar-w="23.27"><rect class="yd-hit" x="1109.91" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1109.91" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="790" x="1109.91" y="113.70" width="23.27" height="96.30" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1109.91" y="113.70" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="499" x="1109.91" y="52.87" width="23.27" height="60.83" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1944" data-total="353" data-x="1137.29" data-bar-w="23.27"><rect class="yd-hit" x="1137.29" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1137.29" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="316" x="1137.29" y="128.28" width="23.27" height="81.72" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1137.29" y="128.28" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="37" x="1137.29" y="118.71" width="23.27" height="9.57" fill="var(--src-ntw)"/></g><g class="yd-col" data-year="1945" data-total="39" data-x="1164.67" data-bar-w="23.27"><rect class="yd-hit" x="1164.67" y="10" width="23.27" height="200" fill="transparent"/><rect class="yd-seg" data-src="Japan Year Book" data-count="0" x="1164.67" y="210.00" width="23.27" height="0.00" fill="var(--src-jyb)"/><rect class="yd-seg" data-src="Contemporary Japan" data-count="39" x="1164.67" y="174.66" width="23.27" height="35.34" fill="var(--src-jc)"/><rect class="yd-seg" data-src="Japan Magazine" data-count="0" x="1164.67" y="174.66" width="23.27" height="0.00" fill="var(--src-jm)"/><rect class="yd-seg" data-src="Nippon Times Weekly" data-count="0" x="1164.67" y="174.66" width="23.27" height="0.00" fill="var(--src-ntw)"/></g><text class="yd-axis-tick" x="217.98" y="230.00" text-anchor="middle">1910</text><text class="yd-axis-tick" x="491.79" y="230.00" text-anchor="middle">1920</text><text class="yd-axis-tick" x="765.60" y="230.00" text-anchor="middle">1930</text><text class="yd-axis-tick" x="1039.40" y="230.00" text-anchor="middle">1940</text></svg>
+    <div class="yd-tooltip" id="ydTooltip"></div>
+  </div>
+
+  <div class="range-row">
+    <span class="range-label">Event year:</span>
+    <span class="range-val" id="rangeMinVal">1904</span>
+    <div class="range-track">
+      <div class="range-bg"></div>
+      <div class="range-bar" id="rangeBar"></div>
+      <input type="range" id="rangeMin" min="1904" max="1945" value="1904" oninput="onRange()">
+      <input type="range" id="rangeMax" min="1904" max="1945" value="1945" oninput="onRange()">
+    </div>
+    <span class="range-val" id="rangeMaxVal">1945</span>
+  </div>
+
+  <div class="source-row">
+    <span class="source-row-label">Sources:</span>
+    <label class="source-toggle" data-src="Japan Year Book"><input type="checkbox" class="source-chk" value="Japan Year Book" checked onchange="applyFilters()"> <span class="source-dot"></span> <span>Japan Year Book</span></label><label class="source-toggle" data-src="Contemporary Japan"><input type="checkbox" class="source-chk" value="Contemporary Japan" checked onchange="applyFilters()"> <span class="source-dot"></span> <span>Contemporary Japan</span></label><label class="source-toggle" data-src="Japan Magazine"><input type="checkbox" class="source-chk" value="Japan Magazine" checked onchange="applyFilters()"> <span class="source-dot"></span> <span>Japan Magazine</span></label><label class="source-toggle" data-src="Nippon Times Weekly"><input type="checkbox" class="source-chk" value="Nippon Times Weekly" checked onchange="applyFilters()"> <span class="source-dot"></span> <span>Nippon Times Weekly</span></label>
+  </div>
+
+  <p class="intro">This is not a neutral timeline. It is a chronicle of events in and beyond the Japanese Empire as reported in contemporary English-language publications that largely served, or at least was censored by, the Japanese state: <em>The Japan Year Book</em>, <em>Contemporary Japan</em>, <em>The Japan Magazine</em>, and the <em>Nippon Times Weekly</em>. In some years, these publications included &ldquo;diary&rdquo; or &ldquo;chronicle&rdquo; or other lists of recent events, and they have been reproduced here for the issues in which they were identified. Entries should be read critically, and always alongside other sources. Beyond the descriptions in the events themselves, it is interesting to explore what has been omitted and included here by the authors. Each event&rsquo;s coloured dot marks its publication &mdash; hover over the dot for the specific volume or issue. Open online sources have an extra circle around the dot and you may click on it to be taken to the relevant entry on Internet Archive.</p>
+
+  <p class="intro-caveat">Transcribed from scanned PDFs using AI vision models. A partially automated review showed a small percentage of hallucinations, missing events, and some dates mis-identified, often due to difficult-to-read original text. Similarly, names of people and locations were occasionally mangled in the OCR process. Treat each entry as suggestive until you have corroborated it against the original. See the <a href="hallucination-check.html">hallucination &amp; accuracy report</a> for how these transcriptions were verified.</p>
+
+  <p class="stats-line">1904&ndash;1945 &nbsp; <a href="timeline.txt" class="download-link" title="Download TXT">TXT</a> <a href="timeline.csv" class="download-link" title="Download CSV (includes Internet Archive links)">CSV</a> <a href="events-full.json" class="download-link" title="Download JSON (full metadata per entry)">JSON</a> <a href="timeline.pdf" class="download-link" title="Download PDF (clickable date links)">PDF</a></p>
+
+  <main id="entries-main" data-events-url="events.json.gz">
+    <p class="loader-status" id="loaderStatus">Loading events&hellip;</p>
+  </main>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&uarr;</button>
+
+<footer class="site-footer">
+  <p class="fiw-home">A project of <a href="https://www.froginawell.net/frog/" target="_blank" rel="noopener">Frog in a Well</a>.</p>
+  <div class="fiw-resources">
+    <span class="fiw-label">Linked Tables of Contents</span>
+    <ul>
+      <li><a href="https://froginawell.net/chinese-literature/" target="_blank" rel="noopener"><em>Chinese Literature</em></a></li>
+      <li><a href="https://froginawell.net/frog/sources/primary-source-nuggets/contemporary-japan/" target="_blank" rel="noopener"><em>Contemporary Japan: A Review of Far Eastern Affairs</em></a></li>
+      <li><a href="https://froginawell.net/tokyo-gazette/" target="_blank" rel="noopener"><em>Tokyo Gazette</em></a></li>
+      <li><a href="https://froginawell.net/indexes/japan-magazine/" target="_blank" rel="noopener"><em>The Japan Magazine</em></a></li>
+      <li><a href="https://froginawell.net/azad-hind/" target="_blank" rel="noopener"><em>Azad Hind</em></a></li>
+    </ul>
+    <span class="fiw-label">Other Frog in a Well Resources</span>
+    <ul>
+      <li><a href="https://froginawell.net/frog/sources/" target="_blank" rel="noopener">Primary Sources &amp; other resources</a></li>
+    </ul>
+    <ul class="fiw-spacer" aria-hidden="true"></ul>
+  </div>
+  <a class="fiw-banner" href="https://www.froginawell.net/frog/" target="_blank" rel="noopener" aria-label="Frog in a Well">
+    <img src="frog-in-a-well-banner.png" alt="Frog in a Well">
+  </a>
+</footer>
+
+<script>
+function toggleTheme() {
+  var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('jyb-theme', t);
+}
+(function() {
+  var saved = localStorage.getItem('jyb-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+
+function adjustFont(delta) {
+  var root = document.documentElement;
+  var current = parseFloat(getComputedStyle(root).getPropertyValue('--font-base')) || 16;
+  var next = Math.min(24, Math.max(12, current + delta));
+  root.style.setProperty('--font-base', next + 'px');
+  // Also set html font-size so that `rem`-based elements (intro paragraphs,
+  // chart labels, etc.) scale in lockstep with the event text.
+  root.style.fontSize = next + 'px';
+  localStorage.setItem('jyb-font', next);
+}
+(function() {
+  var saved = localStorage.getItem('jyb-font');
+  if (saved) {
+    document.documentElement.style.setProperty('--font-base', saved + 'px');
+    document.documentElement.style.fontSize = saved + 'px';
+  }
+})();
+
+// Measure sticky header height and expose as --header-offset so scroll-margin
+// on entries/dividers tracks the actual bar size (changes with font size,
+// viewport width, etc.).
+function updateHeaderOffset() {
+  var h = document.querySelector('.controls');
+  if (!h) return;
+  var px = h.getBoundingClientRect().height + 12;
+  document.documentElement.style.setProperty('--header-offset', px + 'px');
+}
+window.addEventListener('load', updateHeaderOffset);
+window.addEventListener('resize', updateHeaderOffset);
+
+function jumpToYear(id) {
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('yearJump').value = '';
+}
+
+var _filterTimer;
+function _doFilter() {
+  clearTimeout(_filterTimer);
+  _filterTimer = setTimeout(applyFilters, 250);
+}
+function resetSearch() {
+  document.getElementById('searchBox').value = '';
+  applyFilters();
+}
+
+function onRange() {
+  var minInput = document.getElementById('rangeMin');
+  var maxInput = document.getElementById('rangeMax');
+  var lo = parseInt(minInput.value);
+  var hi = parseInt(maxInput.value);
+  if (lo > hi) { var t = lo; lo = hi; hi = t; minInput.value = lo; maxInput.value = hi; }
+  document.getElementById('rangeMinVal').textContent = lo;
+  document.getElementById('rangeMaxVal').textContent = hi;
+  updateRangeBar();
+  applyFilters();
+}
+function updateRangeBar() {
+  var minInput = document.getElementById('rangeMin');
+  var maxInput = document.getElementById('rangeMax');
+  var lo = parseInt(minInput.value), hi = parseInt(maxInput.value);
+  var mn = parseInt(minInput.min), mx = parseInt(minInput.max);
+  var span = mx - mn || 1;
+  var bar = document.getElementById('rangeBar');
+  bar.style.left = ((lo - mn) / span * 100) + '%';
+  bar.style.width = ((hi - lo) / span * 100) + '%';
+}
+updateRangeBar();
+
+function activeSources() {
+  var set = {};
+  var any = false;
+  document.querySelectorAll('.source-chk').forEach(function(cb) {
+    any = true;
+    if (cb.checked) set[cb.value] = true;
+  });
+  if (!any) return null;
+  return set;
+}
+
+function applyFilters() {
+  var q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+  var lo = parseInt(document.getElementById('rangeMin').value);
+  var hi = parseInt(document.getElementById('rangeMax').value);
+  if (lo > hi) { var t = lo; lo = hi; hi = t; }
+  var entries = document.querySelectorAll('.tl-entry');
+  var dividers = document.querySelectorAll('.year-divider');
+  var statusEl = document.getElementById('filterStatus');
+  var countEl  = document.getElementById('entryCount');
+  var count = 0;
+  var rangeActive = lo > parseInt(document.getElementById('rangeMin').min) ||
+                    hi < parseInt(document.getElementById('rangeMax').max);
+  var srcActive = activeSources();
+  var srcFilterOn = false;
+  if (srcActive) {
+    var total = document.querySelectorAll('.source-chk').length;
+    var on = document.querySelectorAll('.source-chk:checked').length;
+    srcFilterOn = on < total;
+    try { localStorage.setItem('jyb-sources', JSON.stringify(srcActive)); } catch (e) {}
+  }
+
+  entries.forEach(function(e) {
+    var spans = e.querySelectorAll('.tl-text, .tl-sub-item');
+    spans.forEach(function(span) {
+      if (span._orig) span.innerHTML = span._orig;
+      span.classList.remove('filtered-hidden');
+    });
+  });
+
+  // When searching, tally matching-entry line counts per (year, source)
+  // for live bar-graph rescaling.
+  var searchCounts = q ? {} : null;
+  entries.forEach(function(e) {
+    var evYear = parseInt(e.getAttribute('data-year'));
+    var src = e.getAttribute('data-source') || '';
+    if (srcActive && !srcActive[src]) {
+      e.classList.add('filtered-hidden');
+      return;
+    }
+    if (evYear < lo || evYear > hi) {
+      e.classList.add('filtered-hidden');
+      return;
+    }
+    var lineCount = parseInt(e.getAttribute('data-lines')) || 1;
+    if (!q) {
+      e.classList.remove('filtered-hidden');
+      count += lineCount;
+      return;
+    }
+    // Count the specific bullets that match `q` (not the whole entry).
+    // Date-only match (e.g. searching "1904.02") still counts every line
+    // in the entry since the whole date block is a match.
+    var dateText = (e.querySelector('.tl-date') || {}).textContent || '';
+    var dateMatches = dateText.toLowerCase().indexOf(q) >= 0;
+    var spans = e.querySelectorAll('.tl-text, .tl-sub-item');
+    var matchingLines = 0;
+    var esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(' + esc + ')', 'gi');
+    spans.forEach(function(span) {
+      var txt = (span.textContent || '').toLowerCase();
+      var hit = dateMatches || txt.indexOf(q) >= 0;
+      if (hit) {
+        matchingLines++;
+        if (!span._orig) span._orig = span.innerHTML;
+        span.innerHTML = span._orig.replace(re, '<mark class="search-highlight">$1</mark>');
+        span.classList.remove('filtered-hidden');
+      } else {
+        // Hide non-matching sub-items in multi-line entries (single-line
+        // .tl-text isn't hidden: it's the whole entry and gets hidden
+        // at the entry level below when matchingLines is 0).
+        if (span.classList.contains('tl-sub-item')) {
+          span.classList.add('filtered-hidden');
+        }
+      }
+    });
+    if (matchingLines > 0) {
+      e.classList.remove('filtered-hidden');
+      count += matchingLines;
+      if (!searchCounts[evYear]) searchCounts[evYear] = {};
+      searchCounts[evYear][src] = (searchCounts[evYear][src] || 0) + matchingLines;
+    } else {
+      e.classList.add('filtered-hidden');
+    }
+  });
+
+  if (!q && srcFilterOn) {
+    // No search, but some sources are hidden: keep each visible segment's
+    // bake-time height and restack them from the zero baseline upward, so
+    // hidden sources don't leave a floating gap under the visible ones.
+    rescaleDist(null);  // restore originals first
+    reflowOnSourceToggle(srcActive);
+  } else {
+    rescaleDist(searchCounts);
+  }
+
+  // Show/hide year dividers based on whether they have visible entries
+  dividers.forEach(function(d) {
+    var yr = d.getAttribute('data-year');
+    var next = d.nextElementSibling;
+    var hasVisible = false;
+    while (next && !next.classList.contains('year-divider')) {
+      if (next.classList.contains('tl-entry') && !next.classList.contains('filtered-hidden')) {
+        hasVisible = true;
+        break;
+      }
+      next = next.nextElementSibling;
+    }
+    if (hasVisible || (!q && !rangeActive && !srcFilterOn)) {
+      d.classList.remove('filtered-hidden');
+    } else {
+      d.classList.add('filtered-hidden');
+    }
+  });
+
+  if (countEl) {
+    var total = parseInt(countEl.getAttribute('data-total')) || 0;
+    var totalStr = total.toLocaleString();
+    if (q || rangeActive || srcFilterOn) {
+      countEl.textContent = count.toLocaleString() + '/' + totalStr + ' entries';
+      countEl.classList.add('filtered');
+    } else {
+      countEl.textContent = totalStr + ' entries';
+      countEl.classList.remove('filtered');
+    }
+  }
+  if (statusEl) {
+    // Legacy target kept for compatibility; no longer shown.
+    statusEl.style.display = 'none';
+  }
+
+  updateYearDist(lo, hi, srcActive);
+}
+
+// Cache original segment geometry (set on first call).
+function _cacheOriginalSegs() {
+  var segs = document.querySelectorAll('#yearDist .yd-seg');
+  segs.forEach(function(seg) {
+    if (seg.getAttribute('data-orig-y') === null) {
+      seg.setAttribute('data-orig-y', seg.getAttribute('y'));
+      seg.setAttribute('data-orig-h', seg.getAttribute('height'));
+    }
+  });
+}
+
+// After bake-time heights are restored, reposition visible segments so
+// they stack from the zero baseline upward. Keeps each segment's original
+// height (so absolute bar sizes match the baked chart) and only removes
+// the vertical gap left by toggled-off sources.
+function reflowOnSourceToggle(srcActive) {
+  var svg = document.querySelector('#yearDist svg');
+  if (!svg || !srcActive) return;
+  var baseline = parseFloat(svg.getAttribute('data-baseline-y'));
+  svg.querySelectorAll('.yd-col').forEach(function(col) {
+    var yCursor = baseline;
+    // Iterate children in DOM order (baked bottom-to-top stacking order).
+    col.querySelectorAll('.yd-seg').forEach(function(seg) {
+      var src = seg.getAttribute('data-src') || '';
+      var origH = parseFloat(seg.getAttribute('data-orig-h')) || 0;
+      if (!srcActive[src] || origH <= 0) {
+        seg.setAttribute('height', '0');
+        seg.setAttribute('y', baseline.toFixed(2));
+        return;
+      }
+      yCursor -= origH;
+      seg.setAttribute('y', yCursor.toFixed(2));
+      seg.setAttribute('height', origH.toFixed(2));
+    });
+  });
+}
+
+// Recompute segment heights from `searchCounts` (year -> {src: n}).
+// Pass null to restore the original chart.
+// Cache the bake-time ticks group HTML the first time we touch it, so
+// `rescaleDist` can restore the original y-axis labels when filters clear.
+function _cacheOriginalTicks() {
+  var grp = document.getElementById('yd-ticks');
+  if (grp && grp.getAttribute('data-orig-html') === null) {
+    grp.setAttribute('data-orig-html', grp.innerHTML);
+  }
+}
+
+// Redraw the gridlines + y-tick labels for a given axis top using the
+// provided y_for() callback. Pass top=null to restore bake-time ticks.
+function _redrawTicks(top, y_for) {
+  var grp = document.getElementById('yd-ticks');
+  if (!grp) return;
+  _cacheOriginalTicks();
+  if (top === null) {
+    var orig = grp.getAttribute('data-orig-html');
+    if (orig !== null) grp.innerHTML = orig;
+    return;
+  }
+  var svg = document.querySelector('#yearDist svg');
+  if (!svg) return;
+  var padL = parseFloat(svg.getAttribute('data-pad-l'));
+  var chartW = parseFloat(svg.getAttribute('data-chart-w'));
+  // Pick tick values covering [0, top] inclusive so the tallest bars have
+  // a reference line near their peak.
+  var candidates = [1, 2, 3, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000];
+  var ticks = candidates.filter(function(v) { return v > 0 && v <= top; });
+  // Thin to about 3-4 ticks, always keeping the highest.
+  while (ticks.length > 4) {
+    // Drop the value closest to another remaining one (ratio-wise),
+    // but never drop the last (highest) tick.
+    var bestIdx = 1, bestRatio = Infinity;
+    for (var i = 1; i < ticks.length - 1; i++) {
+      var r = ticks[i] / ticks[i-1];
+      if (r < bestRatio) { bestRatio = r; bestIdx = i; }
+    }
+    ticks.splice(bestIdx, 1);
+  }
+  var html = '';
+  ticks.forEach(function(tv) {
+    var gy = y_for(tv);
+    html += '<line class="yd-grid-line" x1="' + padL + '" y1="' + gy.toFixed(2)
+         + '" x2="' + (padL + chartW) + '" y2="' + gy.toFixed(2) + '"/>';
+    html += '<text class="yd-y-tick" x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(2)
+         + '" text-anchor="end">' + tv.toLocaleString() + '</text>';
+  });
+  grp.innerHTML = html;
+}
+
+function rescaleDist(searchCounts) {
+  var svg = document.querySelector('#yearDist svg');
+  if (!svg) return;
+  _cacheOriginalSegs();
+  var cols = svg.querySelectorAll('.yd-col');
+  if (!searchCounts) {
+    // Restore originals.
+    cols.forEach(function(col) {
+      col.querySelectorAll('.yd-seg').forEach(function(seg) {
+        seg.setAttribute('y', seg.getAttribute('data-orig-y'));
+        seg.setAttribute('height', seg.getAttribute('data-orig-h'));
+        // data-count is left as the original bake-time value (read back by tooltip).
+        seg.removeAttribute('data-filter-count');
+      });
+      col.removeAttribute('data-filter-total');
+    });
+    _redrawTicks(null);
+    return;
+  }
+  // Compute new top = nice ceiling of max filtered total, unless the caller
+  // asked to keep the bake-time axis.
+  var maxTotal = 0;
+  cols.forEach(function(col) {
+    var yr = col.getAttribute('data-year');
+    var perSrc = searchCounts[yr] || {};
+    var t = 0;
+    Object.keys(perSrc).forEach(function(s) { t += perSrc[s]; });
+    if (t > maxTotal) maxTotal = t;
+  });
+  if (maxTotal === 0) {
+    // No matches: zero out all bars.
+    cols.forEach(function(col) {
+      col.setAttribute('data-filter-total', '0');
+      col.querySelectorAll('.yd-seg').forEach(function(seg) {
+        seg.setAttribute('y', svg.getAttribute('data-baseline-y'));
+        seg.setAttribute('height', '0');
+        seg.setAttribute('data-filter-count', '0');
+      });
+    });
+    return;
+  }
+  var baseline = parseFloat(svg.getAttribute('data-baseline-y'));
+  var chartH = parseFloat(svg.getAttribute('data-chart-h'));
+  var scaleExp = parseFloat(svg.getAttribute('data-scale-exp'));
+  var lowCompress = parseFloat(svg.getAttribute('data-low-compress'));
+  var top = _niceCeiling(maxTotal);
+  var topScaled = Math.pow(top, scaleExp);
+  var hundredScaled = Math.pow(100, scaleExp);
+  // The low-value compression band only makes sense when the chart top is
+  // comfortably above 100. When search filters the data down to <=100
+  // max, switch to a plain linear scale across [0, top] so a bar for 3
+  // events looks like ~3% of the chart, not ~42% as fourth-root would give.
+  var useLowBand = top > 100;
+  var lowFrac = useLowBand ? (hundredScaled / topScaled) * lowCompress : 0;
+  function y_for(v) {
+    if (v <= 0) return baseline;
+    var frac;
+    if (!useLowBand) {
+      frac = v / top;  // linear
+    } else if (v <= 100) {
+      frac = (Math.pow(v, scaleExp) / hundredScaled) * lowFrac;
+    } else {
+      var rem = (Math.pow(v, scaleExp) - hundredScaled) / (topScaled - hundredScaled);
+      frac = lowFrac + rem * (1 - lowFrac);
+    }
+    return baseline - frac * chartH;
+  }
+  _redrawTicks(top, y_for);
+  cols.forEach(function(col) {
+    var yr = col.getAttribute('data-year');
+    var perSrc = searchCounts[yr] || {};
+    var total = 0;
+    Object.keys(perSrc).forEach(function(s) { total += perSrc[s]; });
+    col.setAttribute('data-filter-total', total);
+    var totalH = total > 0 ? (baseline - y_for(total)) : 0;
+    var yCursor = baseline;
+    col.querySelectorAll('.yd-seg').forEach(function(seg) {
+      var src = seg.getAttribute('data-src');
+      var c = perSrc[src] || 0;
+      var segH = total > 0 ? totalH * (c / total) : 0;
+      yCursor -= segH;
+      seg.setAttribute('y', yCursor.toFixed(2));
+      seg.setAttribute('height', segH.toFixed(2));
+      seg.setAttribute('data-filter-count', c);
+    });
+  });
+}
+
+function _niceCeiling(v) {
+  if (v <= 0) return 1;
+  var mag = Math.pow(10, Math.floor(Math.log10(v)));
+  var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  for (var i = 0; i < steps.length; i++) {
+    if (v <= steps[i] * mag) return Math.round(steps[i] * mag);
+  }
+  return Math.round(10 * mag);
+}
+
+// Year distribution graph: dim bars outside range / from hidden sources.
+function updateYearDist(lo, hi, srcActive) {
+  var dist = document.getElementById('yearDist');
+  if (!dist) return;
+  var cols = dist.querySelectorAll('.yd-col');
+  cols.forEach(function(col) {
+    var yr = parseInt(col.getAttribute('data-year'));
+    if (yr < lo || yr > hi) {
+      col.classList.add('yd-dim');
+    } else {
+      col.classList.remove('yd-dim');
+    }
+    col.querySelectorAll('.yd-seg').forEach(function(seg) {
+      var src = seg.getAttribute('data-src');
+      if (srcActive && !srcActive[src]) {
+        seg.classList.add('yd-hide');
+      } else {
+        seg.classList.remove('yd-hide');
+      }
+    });
+  });
+}
+
+// Tooltip + click handlers for the distribution graph.
+(function() {
+  var dist = document.getElementById('yearDist');
+  if (!dist) return;
+  var tip = document.getElementById('ydTooltip');
+
+  function hideTip() { tip.classList.remove('visible'); }
+
+  function showTip(col, evt) {
+    var yr = col.getAttribute('data-year');
+    var segs = col.querySelectorAll('.yd-seg');
+    if (!segs.length) { hideTip(); return; }
+    var total = 0;
+    var rows = [];
+    segs.forEach(function(seg) {
+      if (seg.classList.contains('yd-hide')) return;
+      var src = seg.getAttribute('data-src');
+      var filt = seg.getAttribute('data-filter-count');
+      var c = parseInt(filt !== null ? filt : seg.getAttribute('data-count')) || 0;
+      if (c <= 0) return;
+      total += c;
+      rows.push(
+        '<div class="yd-tt-row">'
+        + '<span class="yd-tt-dot" style="background:' + (getComputedStyle(seg).fill || '#888') + '"></span>'
+        + '<span>' + src + ': <strong>' + c.toLocaleString() + '</strong></span>'
+        + '</div>'
+      );
+    });
+    if (total === 0) { hideTip(); return; }
+    tip.innerHTML =
+      '<span class="yd-tt-year">' + yr + '</span>'
+      + '<span class="yd-tt-total">' + total.toLocaleString() + ' event' + (total === 1 ? '' : 's') + '</span>'
+      + rows.join('');
+    tip.classList.add('visible');
+    // Position-fixed tooltip: use viewport coordinates directly.
+    var x = evt.clientX + 12;
+    var y = evt.clientY + 14;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (x + tw > vw - 8) x = evt.clientX - tw - 12;
+    if (y + th > vh - 8) y = evt.clientY - th - 12;
+    if (x < 8) x = 8;
+    if (y < 8) y = 8;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+
+  dist.addEventListener('mousemove', function(evt) {
+    var col = evt.target.closest('.yd-col');
+    if (col) showTip(col, evt); else hideTip();
+  });
+  dist.addEventListener('mouseleave', hideTip);
+
+  dist.addEventListener('click', function(evt) {
+    var col = evt.target.closest('.yd-col');
+    if (!col) return;
+    var yr = col.getAttribute('data-year');
+    // Jump only when the year has events (in either the original bake-time
+    // data OR the current search-filtered data).
+    var origTotal = parseInt(col.getAttribute('data-total')) || 0;
+    var filtTotalAttr = col.getAttribute('data-filter-total');
+    var currentTotal = filtTotalAttr !== null ? (parseInt(filtTotalAttr) || 0) : origTotal;
+    if (currentTotal === 0) return;
+    var target = document.getElementById('year-' + yr);
+    if (target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+})();
+
+// Events loader: fetches gzipped events.json, decompresses in the browser,
+// renders year-by-year on idle ticks. Produces the exact markup the legacy
+// baked-HTML emitted so existing CSS + applyFilters DOM queries still work.
+(function() {
+  var main = document.getElementById('entries-main');
+  var statusEl = document.getElementById('loaderStatus');
+  if (!main) return;
+  var url = main.getAttribute('data-events-url') || 'events.json.gz';
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#x27;');
+  }
+
+  function renderEntry(entry, idx, sources, vols) {
+    // entry = [date, srcIdx, volIdx, [line, line...]]
+    var date = entry[0];
+    var src  = sources[entry[1]];
+    var vol  = vols[entry[2]];
+    var lines = entry[3];
+    var id = 'e-' + idx;
+    var evy = date.slice(0, 4);
+    var url = vol && vol.u ? vol.u : '';
+    var book = vol && vol.v ? vol.v : src;
+    var tagOpen, tagClose;
+    if (url) {
+      tagOpen = '<a class="src-tag" data-src="' + escHtml(src) + '" title="' + escHtml(book)
+                + '" href="' + escHtml(url) + '" target="_blank" rel="noopener">';
+      tagClose = '</a>';
+    } else {
+      tagOpen = '<span class="src-tag" data-src="' + escHtml(src) + '" title="' + escHtml(book) + '">';
+      tagClose = '</span>';
+    }
+    var tag = tagOpen + '<span class="src-tip">' + escHtml(book) + '</span>' + tagClose;
+    var dateLink = '<a class="tl-date" href="#' + id + '" title="Permalink to this entry">'
+                 + escHtml(date) + '</a>';
+    var nLines = lines.length || 1;
+    if (lines.length === 1) {
+      var text = lines[0];
+      var search = text.toLowerCase().replace(/\s+/g, ' ');
+      return '<div class="tl-entry" id="' + id + '" data-year="' + evy + '"'
+           + ' data-source="' + escHtml(src) + '" data-lines="' + nLines + '"'
+           + ' data-search="' + escHtml(search) + '">'
+           + tag + dateLink + ' &mdash; '
+           + '<span class="tl-text">' + escHtml(text) + '</span></div>';
+    } else {
+      var joined = lines.join(' ').toLowerCase().replace(/\s+/g, ' ');
+      var subs = lines.map(function(ln) {
+        return '<li class="tl-sub-item">' + escHtml(ln) + '</li>';
+      }).join('');
+      return '<div class="tl-entry tl-multi" id="' + id + '" data-year="' + evy + '"'
+           + ' data-source="' + escHtml(src) + '" data-lines="' + nLines + '"'
+           + ' data-search="' + escHtml(joined) + '">'
+           + tag + dateLink
+           + '<ul class="tl-sublist">' + subs + '</ul></div>';
+    }
+  }
+
+  function restoreSourceToggles() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('jyb-sources') || 'null');
+      if (!saved) return;
+      document.querySelectorAll('.source-chk').forEach(function(cb) {
+        if (Object.prototype.hasOwnProperty.call(saved, cb.value)) {
+          cb.checked = !!saved[cb.value];
+        }
+      });
+    } catch (e) {}
+  }
+
+  // Decompress a gzipped ArrayBuffer via the native DecompressionStream API.
+  function decompressGzip(buf) {
+    var stream = new Response(buf).body.pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text();
+  }
+
+  function onIdle(fn) {
+    if (typeof window.requestIdleCallback === 'function') {
+      return window.requestIdleCallback(fn, { timeout: 200 });
+    }
+    return setTimeout(fn, 0);
+  }
+
+  function renderAll(data) {
+    var sources = data.sources || [];
+    var vols = data.vols || [];
+    var entries = data.entries || [];
+    // Group by year while preserving the already-sorted order.
+    var byYear = []; // [{year, entries:[...]}]
+    var currentYear = null;
+    var bucket = null;
+    for (var i = 0; i < entries.length; i++) {
+      var evy = entries[i][0].slice(0, 4);
+      if (evy !== currentYear) {
+        bucket = { year: evy, entries: [] };
+        byYear.push(bucket);
+        currentYear = evy;
+      }
+      bucket.entries.push(i);
+    }
+
+    if (statusEl) statusEl.remove();
+    var total = entries.length;
+    var entryIdx = 0;
+    var yearCursor = 0;
+
+    function renderNextYear(deadline) {
+      // Budget: use either idle time or a fixed ~10ms chunk.
+      var start = performance.now();
+      while (yearCursor < byYear.length) {
+        var yb = byYear[yearCursor];
+        var html = '<div class="year-divider" id="year-' + yb.year + '" data-year="'
+                 + yb.year + '">' + yb.year + '</div>';
+        var parts = [html];
+        for (var j = 0; j < yb.entries.length; j++) {
+          entryIdx++;
+          parts.push(renderEntry(entries[yb.entries[j]], entryIdx, sources, vols));
+        }
+        // One innerHTML append per year keeps parse cost down.
+        main.insertAdjacentHTML('beforeend', parts.join(''));
+        yearCursor++;
+        // Yield back if out of idle time.
+        if (deadline && typeof deadline.timeRemaining === 'function') {
+          if (deadline.timeRemaining() <= 1) break;
+        } else if (performance.now() - start > 12) {
+          break;
+        }
+      }
+      if (yearCursor < byYear.length) {
+        // Re-run filters mid-stream so search/range/source results stay
+        // current as more years arrive.
+        if (typeof applyFilters === 'function') applyFilters();
+        onIdle(renderNextYear);
+      } else {
+        // All rendered: wire up filter state and run once.
+        restoreSourceToggles();
+        if (typeof applyFilters === 'function') applyFilters();
+      }
+    }
+
+    // Render the first chunk synchronously so users see content immediately
+    // instead of waiting for the first idle callback.
+    renderNextYear();
+  }
+
+  function showError(msg) {
+    if (statusEl) {
+      statusEl.textContent = msg;
+      statusEl.style.color = 'var(--accent)';
+    }
+  }
+
+  fetch(url)
+    .then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    })
+    .then(decompressGzip)
+    .then(function(txt) {
+      var data = JSON.parse(txt);
+      renderAll(data);
+    })
+    .catch(function(err) {
+      // Fall back: try the uncompressed file if the gz path failed.
+      var alt = url.replace(/\.gz$/, '');
+      if (alt !== url) {
+        fetch(alt)
+          .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+          .then(function(txt) { renderAll(JSON.parse(txt)); })
+          .catch(function(e2) { showError('Failed to load events: ' + e2.message); });
+      } else {
+        showError('Failed to load events: ' + err.message);
+      }
+    });
+})();
+
+window.addEventListener('scroll', function() {
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 600);
+});
+</script>
+</body>
+</html>
